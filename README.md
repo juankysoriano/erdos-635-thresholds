@@ -43,6 +43,10 @@ The first line counts the odds, the even numbers below $2t$, and the multiples o
 
 [Manuel Lopez, §6](https://github.com/jmanuellb/erdos-635-lean/blob/4d13b854fa881343206737f6724e6ecfdefc695f/note/note.md#L198-L206) proposed the unrestricted free even identity. [A prior disproof](https://github.com/wwwwwwwoooo/lopez-61-lean/releases/tag/v1.0.0) is dated 16 December. Our positive range and the sharpness of the sufficient condition concern different statements. At fixed $t>1$, [Eugene Volokitin](https://github.com/jeckside/erdos-635/releases/tag/v1.0.0) gives a logarithmic order estimate with constants depending on $t$.
 
+## When does the simpler count first fail?
+
+A [supplement with a Lean proof](first-failure/) answers the numerical observation in [PR 271](https://github.com/Foundation-0/math0/pull/271). The first length at which the first line of our formula overcounts is always a multiple of eight. For every $t\ge67$ it is $40\lceil t/8\rceil$. At $t=66$ the first failure is at $352$ instead of $360$. Once equality fails, it never returns. This supplement postdates v1.0.0.
+
 ## When the threshold moves
 
 For $T=\lceil\lambda N\rceil$ we obtain

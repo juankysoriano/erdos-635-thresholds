@@ -1,0 +1,63 @@
+Erdős Problem 635 | first failure | clean project build
+The source starts at GitHub release v1.0.0 with the supplementary Lean file below.
+This run uses pre-built pinned dependencies and no prior project build products.
+2026-12-20T01:17:37Z
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
+ed9518f6101e6c91a81b4c4ada900cbc7b869e56625178009763b372f7eb8fbe  first-failure/FirstFailure.lean
+== lake build ==
+✔ [827/836] Built Core635 (1.9s)
+✔ [828/836] Built Sharp635 (3.1s)
+✔ [829/836] Built FreeBlock (2.4s)
+✔ [830/836] Built SharpExample (3.1s)
+✔ [831/836] Built HighEdges (2.5s)
+✔ [832/836] Built HighMatching (2.2s)
+✔ [833/836] Built HighCover (2.0s)
+✔ [834/836] Built ExactRange (1.8s)
+ℹ [835/836] Built Audit (1.7s)
+info: lean/Audit.lean:6:0: def Thresholds.Admissible : ℕ → Finset ℕ → Prop :=
+fun t A => ∀ a ∈ A, ∀ b ∈ A, t ≤ b - a → ¬b - a ∣ b
+info: lean/Audit.lean:7:0: def Thresholds.maxCard : ℕ → ℕ → ℕ :=
+fun t N => (Finset.filter (Thresholds.Admissible t) (Finset.Icc 1 N).powerset).sup Finset.card
+info: lean/Audit.lean:8:0: def Thresholds.Free : ℕ → ℕ → Prop :=
+fun t x => x % 2 = 0 ∧ ∀ (d : ℕ), d % 2 = 1 → d ∣ x → d < t
+info: lean/Audit.lean:9:0: def Thresholds.C : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun t N a b => N / b + 1 - (t + (a - 1)) / a
+info: lean/Audit.lean:10:0: def Thresholds.Q : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun t N a b =>
+  Thresholds.C t N a b + Thresholds.C t N (20 * a) (20 * b) -
+    (Thresholds.C t N (4 * a) (4 * b) + Thresholds.C t N (5 * a) (5 * b))
+info: lean/Audit.lean:11:0: def Thresholds.closedForm : ℕ → ℕ → ℕ :=
+fun t N =>
+  (N + 1) / 2 +
+    (min (N / 2) (t - 1) +
+      (Thresholds.C t N 2 8 - (Thresholds.C t N 8 40 + (Thresholds.Q t N 6 32 + Thresholds.Q t N 90 512))))
+info: lean/Audit.lean:12:0: Thresholds.closed_form {t N : ℕ} (ht : 1 ≤ t) (hb : N < 6 * t) : Thresholds.maxCard t N = Thresholds.closedForm t N
+info: lean/Audit.lean:13:0: Thresholds.threshold_identity {t N : ℕ} (ht : 1 ≤ t) (hb : 7 * N < 104 * t) :
+  Thresholds.maxCard t N = (N + 1) / 2 + Thresholds.best t (Thresholds.freeSet t N)
+info: lean/Audit.lean:14:0: Thresholds.split_free {t : ℕ} (ht : 1 ≤ t) (N : ℕ) :
+  Thresholds.best t (Thresholds.freeSet t N) = min (N / 2) (t - 1) + Thresholds.best t (Thresholds.high t N)
+info: lean/Audit.lean:15:0: Thresholds.outside_bound {t N : ℕ} {S : Finset ℕ} (hb : 7 * N < 104 * t) (hs : S ⊆ Finset.Icc 1 N)
+  (ha : Thresholds.Admissible t S) (hf : ∀ x ∈ S, ¬Thresholds.Free t x) : S.card ≤ (N + 1) / 2
+info: lean/Audit.lean:16:0: Thresholds.sharp_example :
+  ∃ S ⊆ Finset.Icc 1 728, Thresholds.Admissible 49 S ∧ (∀ x ∈ S, ¬Thresholds.Free 49 x) ∧ S.card = (728 + 1) / 2 + 1
+info: lean/Audit.lean:17:0: 'Thresholds.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit.lean:18:0: 'Thresholds.threshold_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit.lean:19:0: 'Thresholds.split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit.lean:20:0: 'Thresholds.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Audit.lean:21:0: 'Thresholds.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (836 jobs).
+== lake env lean -R first-failure -o .lake/build/lib/lean/FirstFailure.olean first-failure/FirstFailure.lean ==
+'Thresholds.Window.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.block_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.first_drop_eight' depends on axioms: [propext, Quot.sound]
+'Thresholds.Window.at_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.eventual' depends on axioms: [propext, Quot.sound]
+'Thresholds.Window.last_exception' does not depend on any axioms
+== lake env leanchecker --fresh -v FirstFailure ==
+replaying FirstFailure with --fresh
+All commands completed with exit status 0.
+2026-12-20T01:19:47Z
