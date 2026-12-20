@@ -1,0 +1,121 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{Exact range}
+\hypersetup{pdftitle={An exact formula below six times the threshold in Erdős Problem 635}}
+\begin{document}
+\startpaper{NOTE I\quad·\quad EXACT RANGE}{An exact formula below six times the\\threshold in Erdős Problem 635}
+
+\textbf{Abstract.} Let $t\ge1$ and $N\ge0$ be integers. A set of integers in $[N]=\{1,\ldots,N\}$ is \emph{admissible} if for every two members $a<b$ with $b-a\ge t$, the difference $b-a$ does not divide $b$. Write $M(t,N)$ for the largest size of such a set. The first part of \href{https://www.erdosproblems.com/635}{Erdős Problem 635} asks for this maximum.
+
+We give an arithmetic formula for every $N<6t$, including $5t<N<6t$ beyond the range of \href{https://github.com/Foundation-0/math0/pull/271}{Foundation-0/math0, PR 271}. The proof uses a sharp bound on the number of selected vertices outside a set of free even integers. It then reduces the remaining optimization to counting short paths. Both bounds on the maximum and a sharpness example have been checked in Lean 4. The general maximum remains open.
+
+\section{1\quad The formula}
+
+Write $C(a,b)$ for the number of integers in $[t/a,N/b]$ and $Q(a,b)$ for the number in that interval divisible by neither $4$ nor $5$. The parameters $t,N$ are suppressed. Putting $x_+=\max(x,0)$, we have
+\[
+\begin{aligned}
+ C(a,b)&=\big(\fl{N/b}-\ceil{t/a}+1\big)_+,\\
+ Q(a,b)&=C(a,b)-C(4a,4b)-C(5a,5b)+C(20a,20b).
+\end{aligned}
+\]
+The second formula is inclusion-exclusion. Both counts are zero for an empty interval.
+
+\thm{Theorem 1}If $N<6t$, then
+\begin{equation}\label{main}
+\begin{aligned}
+ M(t,N)={}&\cehalf+\min(\lfloor N/2\rfloor,t-1)+C(2,8)\\
+           &-C(8,40)-Q(6,32)-Q(90,512).
+\end{aligned}
+\end{equation}
+
+The first new term after the odds and the low even integers enters at $N=4t$ when $t$ is even. Each of the last three terms has a different origin. They account respectively for one family of disjoint edges, isolated edges of another family, and a three-edge path that would otherwise be counted incorrectly.
+
+\subhead{Example}At $(t,N)=(90,512)$ there are $256$ odd integers, $89$ low even integers and $20$ high free vertices. Among the latter the only edges form the path
+\[
+360 \ \xleftrightarrow{\ B_{15}\ }\ 480\
+    \xleftrightarrow{\ A_{12}\ }\ 384\
+    \xleftrightarrow{\ B_{16}\ }\ 512.
+\]
+At least two of these four vertices must be left out, and two omissions suffice. Formula~\eqref{main} gives $256+89+20-1-0-1=363$.
+
+\newpage
+\section{2\quad A sharp bound outside the free set}
+
+In the graph $G(t,N)$ on $[N]$, join $a<b$ if $b-a\ge t$ and $b-a\mid b$. Equivalently, each edge is $\{kd,(k+1)d\}$ with $k\ge1$ and $d\ge t$. Let $\alpha(U)$ be the largest size of an independent subset of $U\subseteq[N]$ in this graph. For $x>0$ write $\od(x)$ for its largest odd divisor. Following \href{\lopez}{Lopez, §6}, set
+\[
+ F=F(t,N)=\{x\in[N]: 2\mid x,\ \od(x)<t\},\qquad H(t,N)=\alpha(F).
+\]
+The odd vertices are independent. If an odd vertex were adjacent to an even $x$, their difference would be an odd divisor of $x$ of size at least $t$. Thus all the odds can be taken together with any independent subset of $F$.
+
+\thm{Theorem 2}If $7N<104t$, every admissible subset of $[N]\setminus F$ has size at most $\cehalf$. Consequently
+\begin{equation}\label{lopez}
+ M(t,N)=\cehalf+H(t,N)\qquad(7N<104t).
+\end{equation}
+The strict bound $7N<104t$ is sharp for the assertion about $[N]\setminus F$.
+
+\subhead{Proof}Assign each chosen odd vertex its own value as label. Every selected even vertex outside $F$ has the form $2^a u$ for $u$ odd, $u\ge t$ and $1\le a\le3$, since $N<16t$. Assign it the odd label $(2^a-1)u$, with one exception. Whenever a vertex of the form $2u$ is $14v$ with $v\ge t$, give it the label $13v$. Each label is a positive odd integer at most $N$ and an odd neighbor of the even vertex it labels.
+
+A repeated label $z$ could only arise from two even vertices. In the usual rule the possible preimages are $2z,4z/3,8z/7$. The first two, if both present, are adjacent with gap $2z/3$. The last two have gap $4z/21\ge t$, using $z/7\ge t$, and the larger is seven times the gap. The first and last cannot both occur after the exception. If the exceptional preimage $14z/13$ is present, $z\ge13t$, so any usual preimage is at least $8z/7\ge104t/7>N$. All labels are distinct. Taking all odds and an optimum in $F$ now proves~\eqref{lopez}.
+
+\subhead{Sharpness}At $(t,N)=(49,728)$ the independent even vertices
+\[
+ 392,\quad 504,\quad 648,\quad 686,\quad 728
+\]
+are outside $F$ and their odd neighbors are precisely $343,441,567,637$. To check this, the odd divisors at least $49$ of the five vertices are respectively $\{49\}$, $\{63\}$, $\{81\}$, $\{49,343\}$ and $\{91\}$. Neither adding nor subtracting these gaps yields any other odd vertex in $[728]$. The four vertices with dyadic part eight cannot conflict with one another, and the four differences from $686$ are $294,182,38,42$. The first two fail divisibility and the last two are too small. Keeping the other odds gives $365$ vertices outside $F$ at $7N=104t$. This example concerns the bound outside $F$ alone.\proofend
+
+\newpage
+\section{3\quad From free vertices to a path count}
+
+\thm{Lemma 3}For all $t\ge1$ and $N\ge0$,
+\begin{equation}\label{high}
+ H(t,N)=\min(\lfloor N/2\rfloor,t-1)+\alpha(F\cap[4t,N]).
+\end{equation}
+\subhead{Proof}Every even integer below $2t$ is free. These low vertices are independent, since the larger endpoint of any edge is at least $2t$. Each free $x$ in $[2t,4t)$ is a multiple of four, so it conflicts with the distinct low vertex $x/2$. Such pairs and the remaining low vertices give the upper bound for the part below $4t$. For the reverse inequality take every low vertex. None can meet a vertex at least $4t$, because the larger endpoint of an edge is at most twice the smaller.\proofend
+
+\subhead{Proof of Theorem 1}Suppose $N<6t$. By Theorem 2 and Lemma 3 it remains to compute the independence number on $F\cap[4t,N]$. These vertices are exactly the multiples of eight in the indicated interval. A lower power of two leaves odd part at least $t$, and division by eight already leaves less than $t$. There are $C(2,8)$ such vertices.
+
+Each edge has the form $\{kd,(k+1)d\}$ with $8\mid d$. The ratio of its endpoints is strictly below $3/2$, so $k\ge3$. Also $(k+1)t\le N<6t$ implies $k\le4$. The two possibilities are
+\[
+\begin{array}{lll}
+ A_i=\{32i,40i\},& t/8\le i\le N/40,& (k=4),\\
+ B_j=\{24j,32j\},& t/6\le j\le N/32,& (k=3).
+\end{array}
+\]
+Every smaller endpoint is in $[4t,24t/5)$, and every larger one is in $[5t,6t)$. Each family is a matching. Their union has degree at most two and no cycle, since following a $B$ edge up and an $A$ edge down multiplies the smaller endpoint by $16/15$.
+
+A path with $r$ edges requires exactly $\ceil{r/2}$ omissions. Pairing successive vertices gives the lower bound and taking alternate vertices attains it. Counting one omission per $A$ edge therefore suffices except on paths starting and ending in $B$, each of which requires one more omission. Only $B$ and $BAB$ qualify. A segment $BABAB$ would have endpoint ratio $(4/3)(16/15)^2>3/2$, when traversed from the smaller endpoint of its first $B$.
+
+An edge $B_j$ meets an $A$ at its smaller endpoint precisely when $4\mid j$ and at its larger endpoint precisely when $5\mid j$. The respective indices are $3j/4$ and $4j/5$, and the other endpoint of each $A$ lies between the ends of $B_j$. Thus $Q(6,32)$ counts the isolated $B$ edges.
+
+A $BAB$ segment must be $B_{15v},A_{12v},B_{16v}$. Its smallest and largest vertices are $360v$ and $512v$, so it occurs exactly when $t/90\le v\le N/512$. The two outer ends are exposed when $4\nmid15v$ and $5\nmid16v$, equivalently $4\nmid v$ and $5\nmid v$. This yields $Q(90,512)$ and completes the count in~\eqref{main}.\proofend
+
+\newpage
+\section{4\quad What has been checked}
+
+The Lean project in the \release{} uses Lean 4.34.1 and the pinned Mathlib revision \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b}}. The definition of admissibility and the supremum of cardinalities follow \href{\fc}{Formal Conjectures, Problem 635}. In particular the difference test is on the original positive interval. There is no computational bound on $t$ or $N$ in Theorem 1.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Lean declaration in \texttt{Thresholds}} & \textbf{Statement}\\
+\midrule
+\formallink{ExactRange}{closed\_form} & Equation~\eqref{main} for $N<6t$\\
+\formallink{Sharp635}{outside\_bound} & Odd-vertex bound for $7N<104t$\\
+\formallink{Sharp635}{threshold\_identity} & Equation~\eqref{lopez} in the same range\\
+\formallink{SharpExample}{sharp\_example} & A set of size $365$ outside $F(49,728)$\\
+\formallink{FreeBlock}{split\_free} & Equation~\eqref{high} for every positive $t$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+The formal proof implements the path count by constructing a matching and a vertex cover of the same size. For the matching, replace the central $A$ of each isolated $BAB$ path by its two $B$ edges, and include every isolated $B$. For the cover, start with the smaller endpoint of each $A$. A $B$ lacking an $A$ at its smaller endpoint requests a switch to the larger endpoint of the $A$ at its other end, if present. A switch may force one further switch. A third would yield a $BABAB$ segment. The two correction counts in~\eqref{main} provide exactly the extra vertices needed.
+
+Run \texttt{lake build} and \texttt{lake env leanchecker -{}-fresh Audit} from the release tree. The five statements use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Separate finite tests in \href{\repo/blob/v1.0.0/verify.py}{\texttt{verify.py}} solve the original graph for all $1\le t\le N\le72$, and check the upper block of free vertices in 6,209 cases.
+
+\section{5\quad Context and credit}
+
+The \href{\epreport}{July report of Erdős Problem a Day} treats $N<3t$. On 20 December, \href{https://github.com/Foundation-0/math0/tree/11fdc0f6ba2e03e4630bae5b60e6b32e22d6f035/studies/erdos-635-window}{@ahrazzle} posted a formula through $N=5t$ and an upper bound up to $N<6t$. The last three counts in~\eqref{main} give the exact correction to that bound. \href{\lopez}{Manuel Lopez, Conjecture 6.1 and Proposition 6.2}, proposed the unrestricted identity and gave a sufficient expansion condition. An \href{\prior}{earlier Lean result released on 16 December 2026} disproved that unrestricted identity. Our Theorem 2 establishes a sharp range for the sufficient condition. See also \href{\volokitin}{Volokitin's logarithmic estimate} for fixed $t>1$. The companion \href{\repo/blob/v1.0.0/paper/profile.pdf}{Note II} studies varying ratios.
+
+\subhead{Contributions}Juan Soriano initiated and directed the project, specified the research and verification goals and authorized publication. OpenAI Codex (GPT-6) developed the proofs, wrote the Lean and Python code and prepared the text. Separate Codex sessions supplied an alternative path count, examined the argument and reran the formal proofs. No external human peer review is claimed. Source and citation details are in the \release.
+\end{document}

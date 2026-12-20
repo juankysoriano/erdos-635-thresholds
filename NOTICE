@@ -1,0 +1,26 @@
+Erdős Problem 635 · An exact range and a uniform asymptotic
+Version 1.0.0 · 20 December 2026
+
+Project lead: Juan Soriano (@juankysoriano)
+Mathematical arguments, code, formal proofs and writing: OpenAI Codex (GPT-6)
+Release: https://github.com/juankysoriano/erdos-635-thresholds/releases/tag/v1.0.0
+
+Software is distributed under the Apache License, Version 2.0 (LICENSE).
+The original articles, TeX sources and explanatory documentation are
+licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+Please attribute the project as indicated above, link the release and
+license, and identify any changes when reusing the text.
+
+The definitions Admissible and maxCard in lean/Core635.lean adapt the
+admissibility and maximum definitions from Formal Conjectures.
+Copyright 2026 The Formal Conjectures Authors.
+Licensed under the Apache License, Version 2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/052e41081fc7cd924311c33dbde51b56b2d6dd40/FormalConjectures/ErdosProblems/635.lean
+The imports, namespace and predicate name have been changed. The proof
+modules use Mathlib directly. The upstream open question and its proof
+placeholders are not imported.
+
+Mathlib and Lean are obtained as separately licensed dependencies. The
+papers identify the earlier mathematical results used in the arguments.
+No external endorsement is implied.

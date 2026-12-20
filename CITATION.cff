@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: >-
+  Cite this release as a project led by Juan Soriano (@juankysoriano).
+  OpenAI Codex (GPT-6) developed the mathematical arguments, Lean formalization,
+  code and text. See the contribution statements in the papers.
+title: "Erdős Problem 635: an exact range and a uniform asymptotic"
+type: software
+authors:
+  - family-names: Soriano
+    given-names: Juan
+    website: "https://github.com/juankysoriano"
+version: "1.0.0"
+date-released: "2026-12-20"
+repository-code: "https://github.com/juankysoriano/erdos-635-thresholds"
+url: "https://github.com/juankysoriano/erdos-635-thresholds/releases/tag/v1.0.0"
+license: Apache-2.0
+abstract: >-
+  Lean proofs of an exact formula for the maximum in Erdős Problem 635 for
+  N < 6t and a sharp bound on admissible sets outside the free even vertices.
+  A companion written proof gives a uniform asymptotic for variable thresholds.
+  Both articles and their TeX sources are licensed separately under CC BY 4.0.
+keywords:
+  - Erdős problems
+  - combinatorial number theory
+  - Lean
+  - independence number
+  - consecutive multiples

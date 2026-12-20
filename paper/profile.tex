@@ -1,0 +1,310 @@
+% CC BY 4.0. See the contribution statement on the last page.
+\input{layout.tex}
+\newcommand{\shortname}{Variable thresholds}
+\hypersetup{pdftitle={A uniform asymptotic for the extremal function in Erdős Problem 635}}
+\newcommand{\vtx}{\Psi_K}
+\newcommand{\WT}{W_K}
+\begin{document}
+\startpaper{NOTE II\quad·\quad VARIABLE THRESHOLDS}{A uniform asymptotic for the extremal\\function in Erdős Problem 635}
+
+\textbf{Abstract.} For integers $1\le t\le N$, let $M(t,N)$ be the largest size of a subset of $[N]=\{1,\ldots,N\}$ with no pair $kd,(k+1)d$ for integers $k\ge1$ and $d\ge t$. Equivalently, a positive difference at least $t$ between two members may never divide the larger one. \href{https://www.erdosproblems.com/635}{Erdős Problem 635} asks for this maximum and, in particular, whether its limiting density is one half at fixed $t$.
+
+We study the leading term when the threshold varies with $N$. The half-density regime is exactly $t=o(N)$. For larger thresholds we describe the limiting density by an integral over finite graphs and give an error bound valid across all ratios. The proof combines a decomposition by prime factors with a partition into lists of consecutive multiples. The general finite maximum and the sharp excess over half at small thresholds are separate questions.
+
+\section{1\quad Main results}
+
+Write $G(t,N)$ for the graph whose edges are the forbidden pairs and $\alpha$ for independence number. For positive $x$ let $\od(x)$ be its largest odd divisor. Define
+\[
+\begin{aligned}
+ F(t,N)&=\{x\in[N]:2\mid x,\ \od(x)<t\},\\
+ H(t,N)&=\alpha\big(G(t,N)[F(t,N)]\big),\\
+ \Delta(t,N)&=M(t,N)-\cehalf-H(t,N).
+\end{aligned}
+\]
+The odd vertices form an independent set with no edges to $F$, since any odd gap dividing an even vertex divides its odd part. Thus $\Delta\ge0$. We use natural logarithms except where a base is specified. All constants are absolute unless indicated.
+
+\thm{Theorem 1}There are continuous functions $m,h,D$ on $[0,1]$ such that, uniformly for $0<\lambda\le1$ and integers $N\ge1$, with $T=\ceil{\lambda N}$,
+\begin{equation}\label{main}
+ \big(M(T,N),H(T,N),\Delta(T,N)\big)
+ = N\big(m(\lambda),h(\lambda),D(\lambda)\big)+O\left(\frac{N}{\log(2N)}\right).
+\end{equation}
+Here $D=m-\tfrac12-h\ge0$, $m(0)=\tfrac12$, $h(0)=0$ and $m,h$ are nondecreasing. All three are locally Lipschitz on $(0,1]$. On $[1/K,1]$ for any integer $K\ge2$ the error in~\eqref{main} is $O_K((1+\log N)^{\pi(K)})$, where $\pi(K)$ counts the primes at most $K$.
+
+\thm{Theorem 2}For $1\le t\le N$ we have
+\begin{equation}\label{excess}
+ 0\le M(t,N)-\cehalf\ll \frac{N}{\log(2N/t)}.
+\end{equation}
+Hence $M(t_N,N)/N\to1/2$ if and only if $t_N/N\to0$. For $2\le t\le N$ one also has $H(t,N)\asymp t\log(2N/t)$.
+
+\newpage
+\section{2\quad Context and separation by prime factors}
+
+The fixed-threshold half-density result was proved in January 2026 using ChatGPT prompted by Leeham, as recorded in \href{\fc}{Formal Conjectures}. The same source records Tao's observation that Elliott's inequality also suffices. See also \href{https://arxiv.org/pdf/2608.16977\#page=42}{Zheng et al., Appendix C.4}, \href{\lopez}{Lopez, Theorems A and B}, and \href{https://github.com/rohanarun/erdos-635-sharper-bound/blob/408f372e670d6867cd86c1387dab4a42630c7433/paper.tex}{Arun}. A \href{\volokitin}{preprint by Volokitin} gives the sharper order $\Theta_t(\log N)$ for the excess at fixed $t>1$. The point of~\eqref{excess} is the dependence on both parameters. For example, it gives half-density at $t=\ceil{\sqrt N}$ with an absolute constant in the error.
+
+\href{\lopez}{Manuel Lopez's Conjecture 6.1} predicted $\Delta=0$ everywhere. A \href{\prior}{Lean development released on 16 December 2026} already disproved this and gave linear discrepancies over an interval. Section 8 below characterizes all ratios with positive limiting discrepancy. The companion \href{\repo/blob/v1.0.0/paper/exact.pdf}{Note I} gives an exact formula through $N<6t$, extending the range of \href{https://github.com/Foundation-0/math0/pull/271}{@ahrazzle} beyond $5t$, and proves $\Delta=0$ when $7N<104t$.
+
+\subhead{Separation}Fix $0<\lambda\le1$ and an integer $K\ge\max(2,\lfloor1/\lambda\rfloor)$. Let $\sm$ consist of the positive integers with all prime factors at most $K$, and $\ro$ of those with all prime factors greater than $K$. We call these smooth and rough. Both sets contain~$1$. Put
+\[
+ \rho_K=\prod_{p\le K}(1-1/p),\qquad \vtx(s)=|\sm\cap[1,s]|.
+\]
+Products indexed by $p$ are over primes. For $s\ge1$ take the graph on smooth vertices at most $s$ with the original edge rule and real threshold $\lambda s$. Let $A_\lambda(s)$ be its independence number, $B_\lambda(s)$ the independence number restricted to even vertices with odd part $<\lambda s$, and $O(s)$ the count of odd vertices. Set
+\[
+ E_\lambda=A_\lambda-O,\qquad J_\lambda=E_\lambda-B_\lambda.
+\]
+These functions depend on $K$. Pointwise, $0\le B_\lambda,J_\lambda\le E_\lambda$.
+
+Factor each $x\le N$ uniquely as $qa$, with $q$ rough and $a$ smooth. The multipliers of a forbidden pair satisfy $k+1\le N/d\le1/\lambda$, so both are smooth and both vertices have the same $q$. Division by $q$ gives exactly the graph at $s=N/q$, since the original integer gap is at least $T$ exactly when it is at least $\lambda N$. Also $q$ is odd and the integer condition $\od(x)<T$ is equivalent to $\od(x)<\lambda N$. Independence numbers add across the resulting disjoint graphs, so
+\begin{equation}\label{decomp}
+ \begin{aligned}
+ M(T,N)&=\sum_{q\le N,\ q\in\ro} A_\lambda(N/q),\\
+ H(T,N)&=\sum_{q\le N,\ q\in\ro} B_\lambda(N/q),\\
+ \Delta(T,N)&=\sum_{q\le N,\ q\in\ro} J_\lambda(N/q).
+ \end{aligned}
+\end{equation}
+The same sum for $O$ is $\cehalf$. Related decompositions appear in \href{https://arxiv.org/abs/1104.0441}{Khovanova and Konyagin, §2} on forbidden quotients and \href{https://arxiv.org/abs/1808.04923}{McNew, Lemma 4} on the divisor graph. Here the absolute gap changes the local graph as $s$ varies.
+
+\newpage
+\section{3\quad Limits and the shape of the profile}
+
+For fixed $\lambda$, $A_\lambda,B_\lambda,O$ are nondecreasing in $s$. New vertices enter, old edges can disappear, and free membership persists. Each function is bounded by $\vtx(s)\le(1+\log_2 s)^{\pi(K)}$. Inclusion-exclusion gives $|\ro\cap[1,y]|=\rho_K y+O(2^{\pi(K)})$ for all $y\ge0$, also with a strict upper endpoint. We obtain
+\begin{equation}\label{integral}
+ \big(m(\lambda),h(\lambda),D(\lambda)\big)
+   =\rho_K\int_1^\infty \big(A_\lambda(s),B_\lambda(s),J_\lambda(s)\big)\frac{ds}{s^2}.
+\end{equation}
+
+Indeed, write each of the three monotone functions on $[1,N]$ as a sum of unit steps, distinguishing a jump at $v$ from one just after $v$. Extend by its last value beyond $N$. The count for a step in~\eqref{decomp} is the number of rough $q$ up to or strictly below $N/v$. The corresponding integral, multiplied by $\rho_K N$, is $\rho_K N/v$. The error before dividing by $N$ is therefore bounded by a constant times
+\[
+ 2^{\pi(K)}\vtx(N)+N\int_N^\infty \vtx(s)\,\frac{ds}{s^2}
+ \ll_K (1+\log N)^{\pi(K)}.
+\]
+The second term allows us to undo the constant extension. The integral for $O$ with factor $\rho_K$ is $1/2$. This proves the compact-interval estimate, the existence of the limits and their independence of the permissible cutoff $K$.
+
+\thm{Proposition 3}On $[1/K,1]$ the three limits have one-sided derivatives wherever the corresponding side belongs to the interval. Each is differentiable at every interior point except possibly a rational number with smooth numerator and denominator. In the interior its second derivative in the sense of distributions is a countable sum of point masses with absolutely summable coefficients.
+
+\subhead{Proof}Order the smooth numbers as $1=u_1<u_2<\cdots$. For $u_j\le s<u_{j+1}$ the vertex set is fixed. Each of $A_\lambda(s),B_\lambda(s)$ is a nondecreasing step function of $\lambda s$, with jumps just after smooth integers $d$ (gaps dividing endpoints or odd parts). For this interval the sum of jump sizes is at most $j$. Up to a constant, the integral is a sum of functions $R_{j,d}$ weighted by the jump sizes and $\rho_K$. Direct integration gives
+\[
+ R_{j,d}(\lambda)=
+ \min\left\{ \frac1{u_j}-\frac1{u_{j+1}},
+ \left(\frac{\lambda}{d}-\frac1{u_{j+1}}\right)_+\right\}.
+\]
+Here $x_+=\max(x,0)$. A nonconstant term has $d\ge u_j/K$. Its Lipschitz constant is at most $K/u_j$, and its derivative changes by a total of at most $2K/u_j$. The series $\sum_j j/u_j$ converges by the bound on $\vtx$, grouping the $u_j$ in dyadic intervals. Thus the series of Lipschitz constants and the sum of all absolute slope changes converge. Dominated convergence for difference quotients gives the one-sided derivatives. The only possible corners are $d/u_j$ and $d/u_{j+1}$. The distributional assertion follows by summing the slope changes, and subtraction gives the result for $D$. Monotonicity of $m,h$ also follows from the construction.\proofend
+
+\newpage
+\section{4\quad The excess in a smooth graph}
+
+For the uniform estimates take $K=\max(2,\lfloor1/\lambda\rfloor)$. Let $P^-(a)$ and $P^+(a)$ be the least and greatest prime factors of $a>1$. The Schinzel--Szekeres function is
+\[
+ L(1)=1,\qquad L(a)=\max_{d\mid a,\ d>1} dP^-(d) \quad (a>1).
+\]
+Our arithmetic input is the upper estimate of Saias, also a consequence of \href{https://arxiv.org/abs/2310.13038}{Weingartner, Theorem 1},
+\begin{equation}\label{saias}
+ W(s)=|\{a:L(a)\le s\}|\ll s/\log(2s)\qquad(s\ge1).
+\end{equation}
+Write $\WT(s)$ for the count restricted to $a\in\sm$.
+
+\thm{Lemma 4}We have $E_\lambda(s)=0$ for $s\le1/\lambda$. For every $s\ge1$,
+\begin{equation}\label{lists}
+ E_\lambda(s)\le 2\WT(s).
+\end{equation}
+
+\subhead{Proof}For $s\le1/\lambda$ every integer at most $s$ is smooth and every consecutive pair is an edge. Pairing successive vertices shows that the odd vertices are optimal.
+
+Now take the smooth $d\in[2,s]$ for which $dP^-(d)>s$ and $L(v)\le s$ for every proper divisor $v$ of $d$. These are the smooth members of the primitive set used in the Schinzel--Szekeres construction, see \href{https://arxiv.org/pdf/2310.13038\#page=2}{Weingartner, §1}. For each such $d$ list
+\[
+ d,\ 2d,\ \ldots,\ \fl{s/d}d.
+\]
+Every entry is smooth since every multiplier is smaller than $P^-(d)\le K$. The lists are disjoint. Indeed, if $d<d'$ divide the same $x\le s$, then $x/d'\le s/d'<P^-(d)$. Hence $d$ is coprime to $x/d'$, forcing $d\mid d'$, contrary to minimality. The lists cover precisely the smooth $a\le s$ with $L(a)>s$. For coverage choose a divisor of $a$ minimal under divisibility among the witnesses to that strict inequality.
+
+If $\lambda\le1/2$, we have $d>s/P^-(d)\ge s/K\ge\lambda s$, so consecutive entries of a list are adjacent. For $\lambda>1/2$ we have $K=2$ and all lists have length one. Thus a list with odd $d$ contributes at most its number of odd entries. If $d$ is even its list is a singleton, and $d/2$ is counted in $\WT(s)$ by minimality. This accounts for at most $\WT(s)$ even singletons. The unlisted smooth vertices number $\WT(s)$, proving~\eqref{lists}.\proofend
+
+\subhead{Elementary prime estimates}For $z\ge2$,
+\[
+ \sum_{p\le z}\frac{\log p}{p}\le2\log z,\qquad
+ \prod_{p\le z}(1-1/p)^{-1}\asymp\log z.
+\]
+The first follows from $\sum_{p\le z}\lfloor z/p\rfloor\log p\le\log(\lfloor z\rfloor!)$. The product dominates the harmonic sum up to $z$. For the reverse bound compare with the product at exponent $1+1/\log z$, bounded by $\zeta(1+1/\log z)\le1+\log z$. The log of the ratio is $O(\sum_{p\le z}(\log p)/(p\log z))=O(1)$.
+
+\newpage
+\section{5\quad A uniform tail estimate}
+
+The unrestricted bound~\eqref{saias} alone would give a divergent integral at infinity. Averaging over the first part of a prime factorization gives a bound independent of the number of primes in the smoothness cutoff.
+
+\thm{Lemma 5}For some absolute constants $c,C>0$ and all integers $K\ge2$, $v\ge1$ real,
+\begin{equation}\label{tail}
+ \int_{K^v}^\infty \WT(s)\frac{ds}{s^2}
+ =\sum_{a\in\sm}\frac1{\max(K^v,L(a))}
+ \le C e^{-cv}.
+\end{equation}
+
+\subhead{Proof}The equality follows by summing nonnegative terms. First take $v=1$. Terms with $a<K$ have sum at most one. For each remaining $a$, write its prime factors in nondecreasing order with multiplicities. For each $\theta\in[1/2,1]$ stop at the first prefix whose product $b$ is at least $K^\theta$, and write $a=bw$. With $p=P^+(b)$, we have
+\[
+ \sqrt K\le b\le K^2,\qquad b/p<K^\theta\le b .
+\]
+All prime factors of $w$ lie in $[p,K]$. Also $L(a)\ge wL(b)$. Indeed, multiplying a divisor attaining $L(b)$ by $w$ leaves its least prime unchanged.
+
+For fixed $b$, the allowed $\theta$ have length at most $\log p/\log K$. With $\ell$ running over primes, the estimates on the preceding page give
+\[
+ \sum_{\substack{w\ge1\\ \ell\mid w\,\Rightarrow\,p\le\ell\le K}}\frac1w
+ =\prod_{p\le\ell\le K}(1-1/\ell)^{-1}
+ \ll \frac{\log K}{\log p}.
+\]
+Averaging over $\theta$ cancels this factor. Thus the sum over $a\ge K$ is bounded by an absolute constant times
+\[
+ \sum_{\sqrt K\le b\le K^2}\frac1{L(b)}
+ \le\sum_{\sqrt K\le L(b)\le K^4}\frac1{L(b)}
+ \ll1.
+\]
+Here $b\le L(b)\le b^2$ and the final bound follows from~\eqref{saias} by partial summation, integrating $1/(s\log(2s))$ between $\sqrt K$ and $K^4$.
+
+For $v\ge4$ the terms with $a<K^{v/2}$ have sum at most $K^{-v/2}$. The others admit the same averaging, now with $w\ge K^{v/2-2}$. Put $\eta=1/(4\log K)$. Weighting by $(w/K^{v/2-2})^\eta$ bounds the restricted reciprocal sum by
+\[
+ e^{-(v/2-2)/4}\prod_{p\le\ell\le K}(1-\ell^{-1+\eta})^{-1}
+ \ll e^{-v/8}\frac{\log K}{\log p}.
+\]
+To see this, $\ell^\eta\le e^{1/4}$, so $1-\ell^{-1+\eta}$ is bounded away from zero. The logarithm of the ratio of the two products is $O(\eta\sum_{\ell\le K}(\log\ell)/\ell)=O(1)$. The same averaging gives~\eqref{tail}, and monotonicity covers $1\le v\le4$.\proofend
+
+\newpage
+\section{6\quad Counting rough integers with weights}
+
+We give the sieve argument to make the uniformity in $K$ explicit. In what follows absolute constants denoted by $c$ may decrease between estimates.
+
+\thm{Lemma 6}For $Y\ge K^{32}$, $u=\log Y/\log K$ and a nonnegative function $f$ of bounded variation on an interval $I\subseteq[Y,2Y]$ with any endpoint conventions,
+\begin{equation}\label{sieve}
+ \sum_{q\in I\cap\ro} f(q)
+ = \rho_K\int_I f(z)\,dz\,\big(1+O(e^{-cu})\big)
+  + O\big(Y^{1/2}(\sup_I f+\operatorname{Var}_I f)\big).
+\end{equation}
+
+\subhead{Proof}Group the primes at most $K$ into the nonempty bands $(K^{2^{-j-1}},K^{2^{-j}}]$ for $j\ge0$. In each band the reciprocal prime sum is bounded by an absolute constant and the product $\beta_j$ of $1-1/p$ within the band is bounded below by an absolute positive constant, by the prime estimates in §4. Let $b_j=\lfloor u/16\rfloor+j$.
+
+At an integer $q$, truncate inclusion-exclusion for the absence of prime divisors from band $j$ at orders $2b_j$ and $2b_j-1$, giving $U_j$ and $L_j$ respectively. For the true indicator $I_j$, the Bonferroni inequalities give $L_j\le I_j\le U_j$ with $U_j\ge0$. Telescoping the difference of the upper and true products yields
+\[
+ \prod_j U_j-\sum_j (U_j-L_j)\prod_{i\ne j}U_i
+ \le \prod_j I_j\le\prod_j U_j .
+\]
+Each product expands into indicators $\iu_{d\mid q}$ for squarefree $d$ of size at most
+\[
+ K^{\sum_{j\ge0}2b_j 2^{-j}}\le K^{u/4+4}\le Y^{3/8}.
+\]
+In each product a modulus occurs at most once by unique factorization. There are $O(1+\log\log(3K))$ products, so the sum of absolute coefficients is $O(Y^{1/2})$. The weighted count for each indicator equals $d^{-1}\int_I f+O(\sup_I f+\operatorname{Var}_I f)$, by comparing full intervals of length $d$ and the two ends.
+
+In the resulting main terms, replacing each indicator by $1/d$ amounts to averaging over independent events of probabilities $1/p$. Each local upper sum exceeds $\beta_j$ by at most the average of $U_j-L_j$, which is at most $C^{2b_j}/(2b_j)!$ by the reciprocal prime bound. The sum of these errors divided by the respective $\beta_j$ is $O(e^{-cu})$, since $b_j=\lfloor u/16\rfloor+j$. The upper product and corrected lower product are therefore both $\rho_K(1+O(e^{-cu}))$.\proofend
+
+\subhead{Consequence}We shall also use
+\begin{equation}\label{rough}
+ |\ro\cap[1,y]|\ll y/\log K \qquad(y\ge K\ge2).
+\end{equation}
+For large $y$ apply~\eqref{sieve} with $f=1$ and smaller cutoff $K'=\min(K,\lfloor Y^{1/32}\rfloor)$ on dyadic intervals from $\sqrt y$ to $y$. There $\log K'\gg\log K$, and a $K$-rough number is also $K'$-rough. The omitted integers contribute $O(\sqrt y)$. Enlarging the constant handles bounded $y$.
+
+\newpage
+\section{7\quad Proof of the uniform estimates}
+
+We may assume $0<\lambda\le1/2$, since for larger $\lambda$ the compact-interval bound suffices and~\eqref{excess} is immediate. Set $K=\max(2,\lfloor1/\lambda\rfloor)$. In~\eqref{decomp} applied to $E_\lambda$, any nonzero term has $q\le N/K$. If $K>N$ the sum is zero. Otherwise the term $q=1$ contributes $O(N/\log(2N))$ by~\eqref{saias} and~\eqref{lists}. For the other terms, each smooth $a$ counted by $\WT(N/q)$ has
+\[
+ 1<q\le N/\max(K,L(a)).
+\]
+When such a rough $q$ exists the upper endpoint exceeds $K$. Thus~\eqref{rough} gives a total at most
+\[
+ \frac{CN}{\log K}\sum_{a\in\sm}\frac1{\max(K,L(a))}\ll N/\log K
+\]
+by Lemma 5. Taking $\lambda=t/N$ proves~\eqref{excess}, since $\log K\asymp\log(2/\lambda)$. Likewise $0\le m(\lambda)-1/2\ll 1/\log(2/\lambda)$ by~\eqref{integral}, Lemmas 4 and 5, and $\rho_K\ll1/\log K$. This gives continuity at zero on putting $m(0)=1/2$ and $h(0)=D(0)=0$.
+
+\subhead{Lower bound and half-density}All even numbers below $2t$ can be taken together with all the odds. This adds $\min(\lfloor N/2\rfloor,t-1)$ vertices and proves the converse in the half-density assertion. For $t\ge2$ an upper bound on $H$ follows by summing $1+\log_2(N/u)$ over odd $u<t$, which is $O(t\log(2N/t))$ by integral comparison. For the lower bound take $2^a u$ for all positive odd $a\le\log_2(N/t)$ and odd $t/2\le u<t$ (use $u=1$ at $t=3$). There are $\gg t$ choices of $u$. Within a layer of fixed $a$, the difference has a higher power of two than either endpoint. Across layers the larger vertex exceeds twice the smaller. Combining this construction with the low even vertices as an alternative for bounded $N/t$ proves the claimed order of $H$.
+
+\subhead{Uniform approximation}Return to arbitrary $\lambda$ and $T=\ceil{\lambda N}$. Put $U=\log N/\log K$. If $U\le64$, the bounds just proved on the finite excess and the limit give~\eqref{main}. This also works for $H$ and $\Delta$ by domination. For $U>64$ put $V=E_\lambda$, $B_\lambda$ or $J_\lambda$ and compare
+\[
+ \sum_{q\le N,\ q\in\ro} V(N/q)
+ \quad\text{with}\quad
+ \rho_K N\int_1^\infty V(s)\frac{ds}{s^2}.
+\]
+The integral for $s\ge\sqrt N$ contributes $O(Ne^{-cU}/\log K)$ by Lemmas 4 and 5 with $v=U/2$. For the terms $q\le\sqrt N$ handle $q=1$ as before. In the rest use the same summation as above with upper endpoint $N/\max(\sqrt N,L(a))$. The contribution is $O(N/\log(2N)+Ne^{-cU}/\log K)$.
+
+For $\sqrt N<q\le N$ start dyadic intervals at $\sqrt N$, shortening the last one if needed. Apply Lemma 6 with $f(z)=V(N/z)$. Its supremum plus variation on the part of $[Y,2Y]$ used is $O(N/Y)$ since $V$ is a sum or difference of at most three nondecreasing functions of $s$ bounded by $\vtx(s)\le s$. The additive errors sum to $O(N^{3/4})$.
+
+\newpage
+The integrated terms give exactly the remaining integral under $s=N/z$. Their relative errors are $O(e^{-cU/2})$ and the integral with its prefactor is $O(N/\log K)$. As $Ue^{-c'U}$ is bounded for any $c'>0$, the total error is $O(N/\log(2N))$. For $V=E_\lambda$ the change from $\cehalf$ to $N/2$ costs at most one. This completes the proofs of Theorems 1 and 2.\proofend
+
+\section{8\quad Which failures propagate?}
+
+The discrepancy has a rigid alternative. At a fixed irrational ratio a single counterexample implies a positive linear excess at all sufficiently large sizes.
+
+\thm{Theorem 7}For $0<\lambda\le1$ let $T=\ceil{\lambda N}$ and $K=\max(2,\lfloor1/\lambda\rfloor)$. Then
+\begin{equation}\label{positive}
+ \{\lambda\in(0,1]:D(\lambda)>0\}
+  = (0,1]\cap\bigcup_{\substack{1\le t\le n\\\Delta(t,n)>0}}
+       \left(\frac{t-1}{n+1},\frac{t}{n}\right).
+\end{equation}
+If $D(\lambda)=0$, one has $\Delta(T,N)\le1$ for every $N$. A nonzero value requires $N$ even, $\lambda N$ integral and both numerator and denominator of $\lambda$ in lowest terms $K$-smooth. In this case of zero limiting discrepancy, $\Delta(T,N)$ depends only on the $K$-smooth part of $N$.
+
+\subhead{Proof}Suppose $\Delta(t,n)>0$. Necessarily $t\ge2$, since $t=1$ gives equality by consecutive pairing. For any $\lambda$ in the indicated open interval, one can choose $z$ in a nonempty open interval given by
+\[
+ \max\left(\frac1{n+1},\frac{\lambda}{t}\right)
+ < z <
+ \min\left(\frac1n,\frac{\lambda}{t-1}\right).
+\]
+Choose a larger cutoff $K'\ge\max(n,K)$. For every such $z$ the smooth graph at $s=1/z$ contains all integers up to $n$ and has threshold $\ceil{\lambda s}=t$. Its discrepancy is $\Delta(t,n)>0$. Formula~\eqref{integral} with $K'$ gives $D(\lambda)>0$.
+
+Conversely, if $D(\lambda)>0$, then $\lambda<1$ and~\eqref{main} gives $\Delta(T,N)>0$ at every sufficiently large $N$. Choose such an $N$ with $\lambda N$ nonintegral. There are arbitrarily large ones, avoiding multiples of the denominator in the rational case. Now $(T-1)/(N+1)<\lambda<T/N$, proving~\eqref{positive}.
+
+If $D(\lambda)=0$, the nonnegative $J_\lambda(s)$ must vanish on all open intervals of constancy. Its jumps are locally finite. A positive value at $s$ must come from a new smooth vertex entering there, since changes at the threshold take effect strictly after the threshold value has been reached. The vertex must be even. An odd vertex raises $O$ by one and $A_\lambda$ by at most one. Thus $s$ is a smooth even integer and $J_\lambda(s)\le1$. To drop back to zero immediately on the right, a threshold change must take place at $\lambda s$. An edge can disappear only at a divisor of a smooth integer. A free vertex can enter only at a smooth odd part. Thus $\lambda s$ is a smooth integer too. In~\eqref{decomp} only the rough part $q$ of $N$ can give a smooth integer $s=N/q$, proving every remaining assertion.\proofend
+
+\newpage
+\section{9\quad Explicit values and effective approximation}
+
+For $1/6\le\lambda\le1$ the result of \href{\repo/blob/v1.0.0/paper/exact.pdf}{Note I, Theorem 1} gives
+\begin{equation}\label{explicit}
+\begin{aligned}
+m(\lambda)={}&\frac12+\min(\lambda,1/2)+\left(\frac18-\frac{\lambda}{2}\right)_+\\
+&-\frac{(1-5\lambda)_+}{40}
+-\frac{3(1-16\lambda/3)_+}{160}
+-\frac{3(1-256\lambda/45)_+}{2560}.
+\end{aligned}
+\end{equation}
+Indeed, for $\lambda>1/6$ the exact interval count $C(a,b)$ differs from $N(1/b-\lambda/a)_+$ by $O(1)$. The exclusion of multiples of four and five in $Q$ multiplies the leading term by $3/5$. At $\lambda=1/6$ use continuity. Even the unnormalized error remains $O(1)$ there, since when $6\mid N$ one can raise the threshold by one, removing at most five edges. Here $h=m-1/2$ and $D=0$, the latter also holding throughout $[7/104,1]$ by Note I, Theorem 2 and continuity.
+
+\subhead{Rational enclosures}For a rational $0<\lambda\le1$, truncate~\eqref{integral} at an integer $R\ge1$. Integrate $E_\lambda$ and add $1/2$ for the first coordinate, and use $B_\lambda,J_\lambda$ for the others. All finite terms are rational. Breakpoints lie among smooth vertices $u$ and numbers $d/\lambda$ with $d$ smooth. Evaluate the graph between consecutive breakpoints and integrate the constant exactly.
+
+Each of these three truncated integrals underestimates its target by at most
+\begin{equation}\label{numerical}
+ \frac12-\rho_K\sum_{\substack{u\le R,\ u\in\sm\\2\mid u}}
+                 \left(\frac1u-\frac1R\right).
+\end{equation}
+All three integrands are bounded above by the number of smooth even vertices. The full integral of that count, multiplied by $\rho_K$, is $1/2$, by the Euler product for the reciprocals of smooth numbers and the bijection $u\mapsto2u$. Subtracting the part already integrated gives~\eqref{numerical}, which tends to zero.
+
+\subhead{Example}At $\lambda=1/7$ and $R=65{,}536$, the accompanying \href{\repo/blob/v1.0.0/profile_bounds.py}{calculator} gives the outward-rounded enclosure
+\[
+ 0.680051402\le m(1/7)\le0.682470991 .
+\]
+This ratio is outside~\eqref{explicit}. Reproduce the enclosure with
+\[
+ \texttt{python3 profile\_bounds.py 1/7 -{}-cutoff 65536 -{}-exact}.
+\]
+It is a finite computation with rational arithmetic and a proven tail bound. The graph routine uses leaf removal, connected components and the two cases of including or excluding a vertex. The calculation is independent of the proofs of Theorems 1, 2 and 7.
+
+\newpage
+\section{10\quad An eventual shift at fixed threshold}
+
+The even subproblem has an additional exact property when $t$ is fixed. It is important to retain the distinction between that subproblem and the full maximum.
+
+\thm{Proposition 8}For each integer $t\ge1$ there are computable integers $p\ge1$, $c\ge0$ and $N_0\ge1$ such that
+\[
+ H(t,2^pN)=H(t,N)+c\qquad (N\ge N_0).
+\]
+In particular $H(t,N)=(c/p)\log_2 N+O_t(1)$.
+
+\subhead{Proof}For $t=1$ the free set is empty. Otherwise put $b=\ceil{\log_2 t}$ and $j_0=b+\fl{\log_2(t-1)}$. In the band $[2^j,2^{j+1})$ for $j\ge j_0$ each positive odd $u<t$ gives exactly one free vertex, $2^{j-\fl{\log_2 u}}u$. All are divisible by $2^b$. Every nonzero difference within or across two successive such bands is at least $t$. Doubling therefore preserves the entire pattern of adjacency there. An edge cannot skip a band since its endpoint ratio is at most two.
+
+Use the same finite state space in each complete band from $j_0$ on, identifying a choice of vertices by their odd parts. A state is an independent choice $S$ in that band. Let $V_j(S)$ denote the largest size up to the end of band $j$ with last choice $S$. Initialize by finite optimization. With compatibility meaning no edge between two given successive choices,
+\[
+ V_{j+1}(S)=|S|+\max_{R\text{ compatible with }S}V_j(R).
+\]
+The empty choice is compatible with every state. If $v_j=\max_S V_j(S)$ and $a=\lfloor t/2\rfloor$, then $v_j\le V_{j+2}(S)\le v_j+2a$ for every $S$. Thus the integer vectors $V_j-v_j$ range over a finite set and evolve deterministically. Two equal normalized vectors at indices $k$ and $k+p$ give $V_{j+p}=V_j+c$ for all $j\ge k$, where $c=v_{k+p}-v_k\ge0$, by translation invariance of the recurrence.
+
+If the final band is incomplete, restrict the final choice to vertices at most $N$. After $p$ doublings exactly the same choices of odd parts are available, proving the shift for $N\ge2^{k+1}$. Iterating down to a fixed finite interval proves the asymptotic.\proofend
+
+The script \href{\repo/blob/v1.0.0/period.py}{\texttt{period.py}} implements the recurrence. For example $H(4,8N)=H(4,N)+2$ for $N\ge16$. Whether the full excess divided by $\log N$ has a limit for each fixed $t>1$ is a further question raised in \href{\volokitin}{Volokitin's introduction}.
+
+\section{Scope and contributions}
+
+This note is a written proof. The Lean project covers the finite results of Note I. Juan Soriano initiated and directed the project, specified the research and verification goals and authorized publication. OpenAI Codex (GPT-6) developed and wrote the arguments and code. Separate Codex sessions contributed the discrepancy criterion, the recurrence and internal checks. No external human peer review is claimed. See the \release{} for the two notes and reproducible checks.
+\end{document}
