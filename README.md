@@ -1,12 +1,18 @@
 # Erdős Problem 635 · An exact formula below six times the threshold
 
-**[Juan Soriano](https://github.com/juankysoriano) (@juankysoriano)** · Project lead · 20 December 2026 · [How to cite](CITATION.cff) · External review pending
+**[Juan Soriano](https://github.com/juankysoriano) (@juankysoriano)** · Project lead · 20 December 2026 · [How to cite](CITATION.cff)
 
 [Exact formula (PDF)](paper/exact.pdf) · [Uniform asymptotic (PDF)](paper/profile.pdf) · [Lean statements](lean/Audit.lean) · [Verification](#for-reviewers) · [Original question](https://www.erdosproblems.com/635)
 
 **How many integers can you keep from 1 to 512?** If two chosen numbers differ by at least 90, their difference must never divide the larger one. For example, choosing both 360 and 480 is forbidden, because their difference 120 divides 480. The exact answer is **363**. A set of size 363 exists and 364 is impossible.
 
 Write $M(t,N)$ for the maximum with threshold $t$ on the integers from 1 to $N$. We determine it for every positive integer $t$ and every $0\le N<6t$. The general question remains open. This project was led by Juan Soriano using OpenAI Codex (GPT-6), which developed the mathematical arguments, formalization, code and text.
+
+## Independent checks
+
+Erdős Problem a Day marked [Note I **VERIFIED**](https://erdosproblemaday.com/submission/mpmst4). Its AI reviewer replayed the Lean proof, checked it against the Formal Conjectures definition and compared the formula with a separate solver on 25,305 pairs and the example above. The [daily article](https://erdosproblemaday.com/day/635-exact-maximum-below-six-t-lean-rebuilt) credits this project for the interval $5t<N<6t$ and records the earlier overlapping work. The [reviewer's code](https://github.com/pw/erdosproblemaday-verification/tree/43799f87307f485e582a0c7998d2cc2c1d90d89e/635/soriano-exact-below-6t-lean-rebuilt) is public.
+
+The [separate review of Note II](https://erdosproblemaday.com/submission/ge6wqj) is **PARTIAL**. Two AI readers examined Theorems 1 and 2 independently and reported no gap. They checked finite examples and requested three clarifications. The written asymptotic argument has no full Lean proof. Both reports concern partial results on the original problem.
 
 ## What the two notes prove
 
