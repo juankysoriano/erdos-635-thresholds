@@ -184,7 +184,7 @@ def list_tests():
             for p in primes_of(x)[:i]:
                 b *= p
             need(l[x] >= (x//b)*l[b], ("prefix inequality",x,b))
-    cases = 0
+    cases = optima = sharp = 0
     for k in (2,3,4,5,7,8,11,13,16,30):
         for s in range(1,limit+1):
             sm = {x for x in range(1,s+1) if smooth(x,k)}
@@ -196,8 +196,26 @@ def list_tests():
                 need(d*k>s and d*min(primes_of(d))>s, ("length",s,k,d))
                 if d%2==0:
                     need(d//2 in good and 2*d>s, ("even singleton",s,k,d))
+            # The odd parts, unlike d//2, all lie on the odd side of
+            # the unlisted set. Distinct even starts must use distinct parts.
+            labels = [odd(d) for d in prim if d%2==0]
+            need(len(set(labels)) == len(labels) and set(labels) <= good,
+                 ("odd part collision or omission",s,k))
+            if s >= 2:
+                need(set(labels) == {x for x in good if x%2}, ("coverage",s,k))
+            if s <= 96 or k <= 5:
+                # The largest t permitted by the finite proof maximizes
+                # the left hand side for each fixed pair of parameters.
+                t = s if k == 2 else s//k+1
+                a,_,o = local_graph(s,t,k)
+                need(0 <= a-o <= len(good), ("Lemma 4",s,k,t,a,o,len(good)))
+                optima += 1
+                if k == 2 and s >= 2:
+                    need(0 < a-o == len(good), ("sharpness",s))
+                    sharp += 1
             cases += 1
-    print(cases, "primitive-list partitions and prime-prefix inequalities")
+    print(cases, "primitive partitions, prime-prefix inequalities and odd-part injections")
+    print(optima, "checks of the sharp Lemma 4 including", sharp, "positive equality cases at K=2")
 
 
 def sieve_tests():

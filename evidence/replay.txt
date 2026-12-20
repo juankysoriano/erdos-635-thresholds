@@ -1,101 +1,46 @@
-Erdős Problem 635 | release candidate | clean local build
-The source tree started without build products. Only pinned dependencies were reused.
-2026-12-20T00:52:32Z
+Erdős Problem 635 | v1.1.0 | local replay
+Initial state: pinned dependencies only, no project build products.
+
+== SHA-256 of source inputs ==
+3ff33717ec1b032464fd753c3b25b734919512e43da08884264b102e4a79cc14  .gitignore
+53f52fc2cacb1b1bf5087415df46a817c9e68918a92779288fde3ff2beef2033  CITATION.cff
+cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
+2a6c3bd18b7d11dc192aebaedb7a939bad657cee0122deb7c6614c88f613c441  NOTICE
+c90dd4bbb2451684ecf121370143d83cfb7fe2c33d4627e4f7f2bfa18093976a  README.md
+5d8879d3cf54477b1c00b633d29a8963d9fa403e8692db885cae331885316341  check_examples.py
+ed9518f6101e6c91a81b4c4ada900cbc7b869e56625178009763b372f7eb8fbe  first-failure/FirstFailure.lean
+e92f939e732be1ddd9f0df2ccd1aeaa16656759d38cd4c8110221aa58721ea66  first-failure/README.md
+e9319dbe9d17c66473ac3e76174b4f480fff1413eb2141863afa10564000c6e0  first-failure/check.py
+0b9c05ad7c93c79f61223872740a2ae243fa6e170ac5aa8d8f4bc56e60e0386c  first-failure/replay.txt
+c30f4ced930a1c21acfb17d7d06751388adb4a53795c2fec895cb57bde9ab178  lake-manifest.json
+4f3db9e0d183bcdf64e662cfe3fbcf20a9edc80257676fd4ffc0b7d1b380119d  lakefile.toml
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
+eff6d502b20c7e3ab8e512d0dd9f01bc8187e38c98850636f10a6f407ad78b1f  lean/Audit.lean
+95643aeb997f903ae1e990b9daea28d58690d9282b314ce116667ea1bc390a91  lean/Core635.lean
+9e5332de65500824d235d558817777bd98c9f80ef792feacf6bedc3c6bd62dc0  lean/ExactRange.lean
+0af513eeb702fb9f2eaaeecfe5ef82e9fc1e8e1422ecce0e9892e0f5a329c311  lean/Excess.lean
+a1b21d3026c2c27be778db1a5164b438e52f5c4ca401d0fd3e6f16583c274528  lean/FreeBlock.lean
+0f0db8fd51d79719a1903391acb9de2e71cc3e937eb705e400115ec333be6085  lean/HighCover.lean
+2d21524d6f82088673df1c1966566db8fee7d34754778638cf8de0a61f73327d  lean/HighEdges.lean
+78a8be5acca418a1ec1320c3a857c726a34958a429f029d4ba191f3e3a95d2bd  lean/HighMatching.lean
+a59da0760cb73ae931644b9ba38677fae4156d5d63b71bb07d9b3847bf133b27  lean/Sharp635.lean
+59894231739b047845c4bf76566604ef234298ae0ec021386428c02f7aff9d1a  lean/SharpExample.lean
+f940ff4e58ec75132587eee0643d4f3764b79d4c75c85fc78f5651be6e85a689  paper/exact.pdf
+be0a0f9d32b265d155edc70f8f059fb2b6c5a32bca8a92943884ed2162793fa3  paper/exact.tex
+cc5c6bf84e4f6b19842dade3d776327c923cf3e6bc55ec8a017f35b58c51649e  paper/layout.tex
+49493caab870abda12f20ccb67b8aaac26e9de4b291fedc15446e6e954e91590  paper/profile.pdf
+aa3b129204d735348216ad941b4fb345b346d0b9f854a9faf7f486236b64e8b9  paper/profile.tex
+12716c83a5a7b2cf3d8b1f7a097867c2a9a03daac7cc9007a97f1ed579d22967  period.py
+563f6bda6917c155e24d62415a4906dd88a11c139e6aeff88be06be7b7645671  profile_bounds.py
+d6989a6acad631cf845b1c7f767085d493df28fb6d7bbc5f14cdf2518a5c2274  review/README.md
+c144d5077a5075cac5d05f6c57a211f5c6cf2ba77a8a226e2fbbb2dfc57e5096  review/check.py
+b3afb36dd5883b05d994796545430c097974b1ee908692e8d94a22b972b7c290  verify.py
+2026-12-20T11:45:25Z
 Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
 Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)
 Python 3.14.3
-Mathlib
 d13f23b723b8a846827a245b89c10fc7d3f11612
-== SHA-256 of source inputs ==
-3ff33717ec1b032464fd753c3b25b734919512e43da08884264b102e4a79cc14  .gitignore
-446d43e58842108281713a8529f3b87cf51236140449bc34c07547b2f80b614d  README.md
-2a6c3bd18b7d11dc192aebaedb7a939bad657cee0122deb7c6614c88f613c441  NOTICE
-cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE
-e814e6e6640d82cc36dcefce34d8356ee0fb256a360984bb13847610bd3238d5  CITATION.cff
-d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean-toolchain
-ea40cb968ff221af6be5af5f86411fd4f8b06eab993f899bd65215f0f0706805  lakefile.toml
-c30f4ced930a1c21acfb17d7d06751388adb4a53795c2fec895cb57bde9ab178  lake-manifest.json
-95643aeb997f903ae1e990b9daea28d58690d9282b314ce116667ea1bc390a91  lean/Core635.lean
-a59da0760cb73ae931644b9ba38677fae4156d5d63b71bb07d9b3847bf133b27  lean/Sharp635.lean
-59894231739b047845c4bf76566604ef234298ae0ec021386428c02f7aff9d1a  lean/SharpExample.lean
-a1b21d3026c2c27be778db1a5164b438e52f5c4ca401d0fd3e6f16583c274528  lean/FreeBlock.lean
-2d21524d6f82088673df1c1966566db8fee7d34754778638cf8de0a61f73327d  lean/HighEdges.lean
-78a8be5acca418a1ec1320c3a857c726a34958a429f029d4ba191f3e3a95d2bd  lean/HighMatching.lean
-0f0db8fd51d79719a1903391acb9de2e71cc3e937eb705e400115ec333be6085  lean/HighCover.lean
-9e5332de65500824d235d558817777bd98c9f80ef792feacf6bedc3c6bd62dc0  lean/ExactRange.lean
-7603002e6a881b653f933469ea445d148400334f02ffdab63a1f28944c5a5c14  lean/Audit.lean
-f940ff4e58ec75132587eee0643d4f3764b79d4c75c85fc78f5651be6e85a689  paper/exact.pdf
-e40a0adde3933f8bb278b6a904f119366d29e8ca8ec1b23bd2a865b3dba74cd6  paper/profile.pdf
-cc5c6bf84e4f6b19842dade3d776327c923cf3e6bc55ec8a017f35b58c51649e  paper/layout.tex
-be0a0f9d32b265d155edc70f8f059fb2b6c5a32bca8a92943884ed2162793fa3  paper/exact.tex
-db33ab275c4655c31bc9f5ee1bbd0321e69ec31886a4dbb96a0b647cc5597371  paper/profile.tex
-95c5bd8d9d34aad6d3c06dc2cd40083f63014284f82005a3b49e2004d82b916f  verify.py
-5d8879d3cf54477b1c00b633d29a8963d9fa403e8692db885cae331885316341  check_examples.py
-12716c83a5a7b2cf3d8b1f7a097867c2a9a03daac7cc9007a97f1ed579d22967  period.py
-563f6bda6917c155e24d62415a4906dd88a11c139e6aeff88be06be7b7645671  profile_bounds.py
-4c3ec4c38361acaa77f49e30c6484185544d14da54ef4f433ff6a9b2e0ca6bcf  review/check.py
-6307edcc2fe7d62594c1aaf540b05e246f3de61b893260a25c0891a4eb852a83  review/README.md
-== Independent checks ==
-2628 global maxima with 10512 factorization checks
-6209 independent high-block optima including BAB paths
-2560 primitive-list partitions and prime-prefix inequalities
-114244 four-band pointwise Bonferroni inequalities
-Sharp boundary, 365 vertices, negative controls passed
-160400 alternating subpath comparisons
-820 direct comparisons of the two graph implementations
-21 profile enclosures and the rational endpoints at 1/7
-396 eventual shifts checked on unsplit free graphs
-m [0.680051402, 0.682470991]
-67190827289024147/98802571392000000 15803880188511187/23156852670000000
-h [0.180051402, 0.182470991]
-17789541593024147/98802571392000000 4225453853511187/23156852670000000
-D [0.000000000, 0.002419588]
-0 3585922729353763/1482038570880000000
-H(4, 2^3 N) = H(4, N) + 2 for N >= 2^4
-Coefficient of log_2 N in H = 2/3
-== lake build ==
-✔ [827/836] Built Core635 (1.9s)
-✔ [828/836] Built Sharp635 (3.1s)
-✔ [829/836] Built FreeBlock (2.5s)
-✔ [830/836] Built SharpExample (3.1s)
-✔ [831/836] Built HighEdges (2.6s)
-✔ [832/836] Built HighMatching (2.1s)
-✔ [833/836] Built HighCover (2.1s)
-✔ [834/836] Built ExactRange (1.8s)
-ℹ [835/836] Built Audit (1.8s)
-info: lean/Audit.lean:6:0: def Thresholds.Admissible : ℕ → Finset ℕ → Prop :=
-fun t A => ∀ a ∈ A, ∀ b ∈ A, t ≤ b - a → ¬b - a ∣ b
-info: lean/Audit.lean:7:0: def Thresholds.maxCard : ℕ → ℕ → ℕ :=
-fun t N => (Finset.filter (Thresholds.Admissible t) (Finset.Icc 1 N).powerset).sup Finset.card
-info: lean/Audit.lean:8:0: def Thresholds.Free : ℕ → ℕ → Prop :=
-fun t x => x % 2 = 0 ∧ ∀ (d : ℕ), d % 2 = 1 → d ∣ x → d < t
-info: lean/Audit.lean:9:0: def Thresholds.C : ℕ → ℕ → ℕ → ℕ → ℕ :=
-fun t N a b => N / b + 1 - (t + (a - 1)) / a
-info: lean/Audit.lean:10:0: def Thresholds.Q : ℕ → ℕ → ℕ → ℕ → ℕ :=
-fun t N a b =>
-  Thresholds.C t N a b + Thresholds.C t N (20 * a) (20 * b) -
-    (Thresholds.C t N (4 * a) (4 * b) + Thresholds.C t N (5 * a) (5 * b))
-info: lean/Audit.lean:11:0: def Thresholds.closedForm : ℕ → ℕ → ℕ :=
-fun t N =>
-  (N + 1) / 2 +
-    (min (N / 2) (t - 1) +
-      (Thresholds.C t N 2 8 - (Thresholds.C t N 8 40 + (Thresholds.Q t N 6 32 + Thresholds.Q t N 90 512))))
-info: lean/Audit.lean:12:0: Thresholds.closed_form {t N : ℕ} (ht : 1 ≤ t) (hb : N < 6 * t) : Thresholds.maxCard t N = Thresholds.closedForm t N
-info: lean/Audit.lean:13:0: Thresholds.threshold_identity {t N : ℕ} (ht : 1 ≤ t) (hb : 7 * N < 104 * t) :
-  Thresholds.maxCard t N = (N + 1) / 2 + Thresholds.best t (Thresholds.freeSet t N)
-info: lean/Audit.lean:14:0: Thresholds.split_free {t : ℕ} (ht : 1 ≤ t) (N : ℕ) :
-  Thresholds.best t (Thresholds.freeSet t N) = min (N / 2) (t - 1) + Thresholds.best t (Thresholds.high t N)
-info: lean/Audit.lean:15:0: Thresholds.outside_bound {t N : ℕ} {S : Finset ℕ} (hb : 7 * N < 104 * t) (hs : S ⊆ Finset.Icc 1 N)
-  (ha : Thresholds.Admissible t S) (hf : ∀ x ∈ S, ¬Thresholds.Free t x) : S.card ≤ (N + 1) / 2
-info: lean/Audit.lean:16:0: Thresholds.sharp_example :
-  ∃ S ⊆ Finset.Icc 1 728, Thresholds.Admissible 49 S ∧ (∀ x ∈ S, ¬Thresholds.Free 49 x) ∧ S.card = (728 + 1) / 2 + 1
-info: lean/Audit.lean:17:0: 'Thresholds.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Audit.lean:18:0: 'Thresholds.threshold_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Audit.lean:19:0: 'Thresholds.split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Audit.lean:20:0: 'Thresholds.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: lean/Audit.lean:21:0: 'Thresholds.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (836 jobs).
-== Statement, axioms and false cases ==
+Build completed successfully (1112 jobs).
 Both definitions match the pinned Formal Conjectures source
 def Thresholds.Admissible : ℕ → Finset ℕ → Prop :=
 fun t A => ∀ a ∈ A, ∀ b ∈ A, t ≤ b - a → ¬b - a ∣ b
@@ -128,10 +73,82 @@ Thresholds.sharp_example :
 'Thresholds.split_free' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Thresholds.outside_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Thresholds.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
-Correct boundary values accepted in Lean
-Incorrect maximum 364 rejected as false by Lean
-Incorrect maximum 29 rejected as false by Lean
-== lake env leanchecker --fresh -v Audit ==
+def Thresholds.best : ℕ → Finset ℕ → ℕ :=
+fun t F => (Finset.filter (Thresholds.Admissible t) F.powerset).sup Finset.card
+def Thresholds.Profile.Smooth : ℕ → ℕ → Prop :=
+fun K x => ∀ (p : ℕ), Nat.Prime p → p ∣ x → p ≤ K
+def Thresholds.Profile.Dense : ℕ → ℕ → Prop :=
+fun N x => ∀ (d : ℕ), d ∣ x → 1 < d → d * d.minFac ≤ N
+def Thresholds.Profile.vertices : ℕ → ℕ → Finset ℕ :=
+fun K N => Finset.filter (Thresholds.Profile.Smooth K) (Finset.Icc 1 N)
+def Thresholds.Profile.oddVertices : ℕ → ℕ → Finset ℕ :=
+fun K N => {x ∈ Thresholds.Profile.vertices K N | x % 2 = 1}
+def Thresholds.Profile.denseVertices : ℕ → ℕ → Finset ℕ :=
+fun K N => Finset.filter (Thresholds.Profile.Dense N) (Thresholds.Profile.vertices K N)
+Thresholds.Profile.first_range {K N : ℕ} (h : N ≤ K) :
+  Thresholds.best 1 (Thresholds.Profile.vertices K N) = (Thresholds.Profile.oddVertices K N).card
+Thresholds.Profile.excess_bound {K N t : ℕ} (ht : 1 ≤ t) (cut : K ≤ 2 ∨ (t - 1) * K ≤ N) :
+  (Thresholds.Profile.oddVertices K N).card ≤ Thresholds.best t (Thresholds.Profile.vertices K N) ∧
+    Thresholds.best t (Thresholds.Profile.vertices K N) ≤
+      (Thresholds.Profile.oddVertices K N).card + (Thresholds.Profile.denseVertices K N).card
+Thresholds.Profile.lemma_four {R : Type} [Field R] [LinearOrder R] [IsStrictOrderedRing R] [FloorRing R] {r s : R}
+  (hr : 0 < r) (hs : 1 ≤ s) :
+  have k := max 2 ⌊1 / r⌋₊;
+  have n := ⌊s⌋₊;
+  have a := Thresholds.best ⌈r * s⌉₊ (Thresholds.Profile.vertices k n);
+  have o := (Thresholds.Profile.oddVertices k n).card;
+  o ≤ a ∧ a ≤ o + (Thresholds.Profile.denseVertices k n).card ∧ (s ≤ 1 / r → a = o)
+Thresholds.Profile.sharp {N : ℕ} (hN : 2 ≤ N) :
+  0 < (Thresholds.Profile.denseVertices 2 N).card ∧
+    Thresholds.best N (Thresholds.Profile.vertices 2 N) =
+      (Thresholds.Profile.oddVertices 2 N).card + (Thresholds.Profile.denseVertices 2 N).card
+'Thresholds.Profile.first_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Profile.excess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Profile.lemma_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Profile.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Correct boundary values and positive sharpness example accepted in Lean
+Incorrect value 364 in place of 363 rejected as false by Lean
+Incorrect value 29 in place of 28 rejected as false by Lean
+Incorrect value 0 in place of 1 rejected as false by Lean
+2628 global maxima with 10512 factorization checks
+6209 independent high-block optima including BAB paths
+2560 primitive partitions, prime-prefix inequalities and odd-part injections
+1600 checks of the sharp Lemma 4 including 255 positive equality cases at K=2
+114244 four-band pointwise Bonferroni inequalities
+Sharp boundary, 365 vertices, negative controls passed
+160400 alternating subpath comparisons
+820 direct comparisons of the two graph implementations
+21 profile enclosures and the rational endpoints at 1/7
+396 eventual shifts checked on unsplit free graphs
+m [0.680051402, 0.682470991]
+67190827289024147/98802571392000000 15803880188511187/23156852670000000
+h [0.180051402, 0.182470991]
+17789541593024147/98802571392000000 4225453853511187/23156852670000000
+D [0.000000000, 0.002419588]
+0 3585922729353763/1482038570880000000
+H(4, 2^3 N) = H(4, N) + 2 for N >= 2^4
+Coefficient of log_2 N in H = 2/3
+'Thresholds.Window.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.block_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.first_drop_eight' depends on axioms: [propext, Quot.sound]
+'Thresholds.Window.at_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thresholds.Window.eventual' depends on axioms: [propext, Quot.sound]
+'Thresholds.Window.last_exception' does not depend on any axioms
+First drops for t from 1 to 24 8 16 24 24 32 32 40 40 64 64 64 64 80 80 80 80 96 96 120 120 120 120 120 120
+1824 prefix maxima checked against the original graph
+Label fibers through 17t and first obstruction for t from 1 to 400
+Last exception through 10000 is 66, with first drop at 352
+replaying Excess with --fresh
+PASS: fresh kernel replay for Excess
 replaying Audit with --fresh
-All commands completed with exit status 0.
-2026-12-20T00:54:56Z
+PASS: fresh kernel replay for Audit
+replaying FirstFailure with --fresh
+PASS: fresh kernel replay for FirstFailure
+2026-12-20T11:51:17Z
+
+Only the Note II document and its source changed after the replay began.
+The footer version was corrected and the t=3 explanation moved forward.
+The hashes above reflect the final files. Lean and Python inputs are identical.

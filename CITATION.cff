@@ -9,15 +9,16 @@ authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-20"
 repository-code: "https://github.com/juankysoriano/erdos-635-thresholds"
-url: "https://github.com/juankysoriano/erdos-635-thresholds/releases/tag/v1.0.0"
+url: "https://github.com/juankysoriano/erdos-635-thresholds/releases/tag/v1.1.0"
 license: Apache-2.0
 abstract: >-
   Lean proofs of an exact formula for the maximum in Erdős Problem 635 for
   N < 6t and a sharp bound on admissible sets outside the free even vertices.
-  A companion written proof gives a uniform asymptotic for variable thresholds.
+  The companion paper proves a uniform asymptotic for variable thresholds.
+  Lean verifies its sharp excess bound in Lemma 4.
   Both articles and their TeX sources are licensed separately under CC BY 4.0.
 keywords:
   - Erdős problems

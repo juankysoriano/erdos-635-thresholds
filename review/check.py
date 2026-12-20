@@ -46,38 +46,44 @@ def audit():
     result = subprocess.run(["lake", "env", "lean", "lean/Audit.lean"], cwd=root,
                             check=True, stdout=subprocess.PIPE, text=True)
     lines = [s for s in result.stdout.splitlines() if "depends on axioms" in s]
-    names = {"closed_form","threshold_identity","split_free","outside_bound","sharp_example"}
+    names = {"closed_form","threshold_identity","split_free","outside_bound","sharp_example",
+             "Profile.first_range","Profile.excess_bound","Profile.lemma_four","Profile.sharp"}
     expected = {f"'Thresholds.{n}' depends on axioms: [propext, Classical.choice, Quot.sound]"
                 for n in names}
     need(set(lines)==expected and len(lines)==len(names), result.stdout)
     print(result.stdout.strip())
 
     sample = """import ExactRange
-open Thresholds
+import Excess
+open Thresholds Thresholds.Profile
 example : maxCard 90 512 = 363 := by
   rw [closed_form (by decide) (by decide)]
   decide
 example : maxCard 8 40 = 28 := by
   rw [closed_form (by decide) (by decide)]
   decide
+example : min 1 (best 2 (vertices 2 2) - (oddVertices 2 2).card) = 1 := by
+  have sharpResult := sharp (by decide : 2 ≤ 2)
+  have lowerBound : 1 ≤ best 2 (vertices 2 2) - (oddVertices 2 2).card := by omega
+  rw [min_eq_left lowerBound] <;> decide
 """
     # Compile a positive file first. For each false file require the
     # specific 'decide' diagnostic, so a broken environment cannot pass.
     with tempfile.TemporaryDirectory() as temp:
         probe = Path(temp) / "Probe.lean"
-        for old, new in (("363", "363"), ("363","364"), ("28","29")):
+        for old, new in (("363", "363"), ("363","364"), ("28","29"), ("1","0")):
             probe.write_text(sample.replace("= " + old, "= " + new), encoding="utf-8")
             check = subprocess.run(["lake", "env", "lean", str(probe)], cwd=root,
                                    text=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT)
             if old == new:
                 need(check.returncode == 0, check.stdout)
-                print("Correct boundary values accepted in Lean")
+                print("Correct boundary values and positive sharpness example accepted in Lean")
             else:
                 need(check.returncode != 0 and "is false" in check.stdout and
                      "decide" in check.stdout and "= " + new in check.stdout,
                      f"expected rejection of {new}\n{check.stdout}")
-                print(f"Incorrect maximum {new} rejected as false by Lean")
+                print(f"Incorrect value {new} in place of {old} rejected as false by Lean")
 
 
 if __name__ == "__main__":

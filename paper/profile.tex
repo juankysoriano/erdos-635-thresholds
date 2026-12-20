@@ -1,5 +1,7 @@
 % CC BY 4.0. See the contribution statement on the last page.
 \input{layout.tex}
+\fancyfoot[L]{\footnotesize\color{muted}20 December 2026\quad v1.1.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
 \newcommand{\shortname}{Variable thresholds}
 \hypersetup{pdftitle={A uniform asymptotic for the extremal function in Erdős Problem 635}}
 \newcommand{\vtx}{\Psi_K}
@@ -104,7 +106,7 @@ Write $\WT(s)$ for the count restricted to $a\in\sm$.
 
 \thm{Lemma 4}We have $E_\lambda(s)=0$ for $s\le1/\lambda$. For every $s\ge1$,
 \begin{equation}\label{lists}
- E_\lambda(s)\le 2\WT(s).
+ E_\lambda(s)\le \WT(s).
 \end{equation}
 
 \subhead{Proof}For $s\le1/\lambda$ every integer at most $s$ is smooth and every consecutive pair is an edge. Pairing successive vertices shows that the odd vertices are optimal.
@@ -115,7 +117,11 @@ Now take the smooth $d\in[2,s]$ for which $dP^-(d)>s$ and $L(v)\le s$ for every 
 \]
 Every entry is smooth since every multiplier is smaller than $P^-(d)\le K$. The lists are disjoint. Indeed, if $d<d'$ divide the same $x\le s$, then $x/d'\le s/d'<P^-(d)$. Hence $d$ is coprime to $x/d'$, forcing $d\mid d'$, contrary to minimality. The lists cover precisely the smooth $a\le s$ with $L(a)>s$. For coverage choose a divisor of $a$ minimal under divisibility among the witnesses to that strict inequality.
 
-If $\lambda\le1/2$, we have $d>s/P^-(d)\ge s/K\ge\lambda s$, so consecutive entries of a list are adjacent. For $\lambda>1/2$ we have $K=2$ and all lists have length one. Thus a list with odd $d$ contributes at most its number of odd entries. If $d$ is even its list is a singleton, and $d/2$ is counted in $\WT(s)$ by minimality. This accounts for at most $\WT(s)$ even singletons. The unlisted smooth vertices number $\WT(s)$, proving~\eqref{lists}.\proofend
+If $\lambda\le1/2$, we have $d>s/P^-(d)\ge s/K\ge\lambda s$, so consecutive entries of a list are adjacent. For $\lambda>1/2$ we have $K=2$ and all lists have length one. Thus a list with odd $d$ contributes at most its number of odd entries. Indeed each selected even entry can be paired with the preceding, unselected odd entry.
+
+For even $d$ the list is a singleton. Its odd part is an unlisted odd vertex by minimality. Distinct even starts have distinct odd parts, since otherwise one would divide the other. The even singletons therefore contribute at most the number of unlisted odds. Among unlisted vertices, the excess over the odd count is at most the number of unlisted evens. Adding gives~\eqref{lists}.
+
+The constant is sharp. At $\lambda=1$ and integer $s\ge2$ all powers of two up to $s$ can be selected. Doubling maps the powers counted by $\WT(s)$ bijectively to the even ones.\proofend
 
 \subhead{Elementary prime estimates}For $z\ge2$,
 \[
@@ -194,7 +200,7 @@ In the resulting main terms, replacing each indicator by $1/d$ amounts to averag
 \begin{equation}\label{rough}
  |\ro\cap[1,y]|\ll y/\log K \qquad(y\ge K\ge2).
 \end{equation}
-For large $y$ apply~\eqref{sieve} with $f=1$ and smaller cutoff $K'=\min(K,\lfloor Y^{1/32}\rfloor)$ on dyadic intervals from $\sqrt y$ to $y$. There $\log K'\gg\log K$, and a $K$-rough number is also $K'$-rough. The omitted integers contribute $O(\sqrt y)$. Enlarging the constant handles bounded $y$.
+For large $y$ apply~\eqref{sieve} with $f=1$ and smaller cutoff $K'=\min(K,\lfloor Y^{1/32}\rfloor)$ on dyadic intervals from $\sqrt y$ to $y$. Since $Y\ge\sqrt y$ and $y\ge K$, the second cutoff is at least $y^{1/64}/2$ for large $y$. Thus $\log K'\gg\log K$ uniformly. Every $K$-rough number is $K'$-rough. The omitted integers contribute $O(\sqrt y)$. Enlarging the constant handles bounded $y$.
 
 \newpage
 \section{7\quad Proof of the uniform estimates}
@@ -209,7 +215,7 @@ When such a rough $q$ exists the upper endpoint exceeds $K$. Thus~\eqref{rough} 
 \]
 by Lemma 5. Taking $\lambda=t/N$ proves~\eqref{excess}, since $\log K\asymp\log(2/\lambda)$. Likewise $0\le m(\lambda)-1/2\ll 1/\log(2/\lambda)$ by~\eqref{integral}, Lemmas 4 and 5, and $\rho_K\ll1/\log K$. This gives continuity at zero on putting $m(0)=1/2$ and $h(0)=D(0)=0$.
 
-\subhead{Lower bound and half-density}All even numbers below $2t$ can be taken together with all the odds. This adds $\min(\lfloor N/2\rfloor,t-1)$ vertices and proves the converse in the half-density assertion. For $t\ge2$ an upper bound on $H$ follows by summing $1+\log_2(N/u)$ over odd $u<t$, which is $O(t\log(2N/t))$ by integral comparison. For the lower bound take $2^a u$ for all positive odd $a\le\log_2(N/t)$ and odd $t/2\le u<t$ (use $u=1$ at $t=3$). There are $\gg t$ choices of $u$. Within a layer of fixed $a$, the difference has a higher power of two than either endpoint. Across layers the larger vertex exceeds twice the smaller. Combining this construction with the low even vertices as an alternative for bounded $N/t$ proves the claimed order of $H$.
+\subhead{Lower bound and half-density}All even numbers below $2t$ can be taken together with all the odds. This adds $\min(\lfloor N/2\rfloor,t-1)$ vertices and proves the converse in the half-density assertion. For $t\ge2$ an upper bound on $H$ follows by summing $1+\log_2(N/u)$ over odd $u<t$, which is $O(t\log(2N/t))$ by integral comparison. For the lower bound take $2^a u$ for all positive odd $a\le\log_2(N/t)$ and odd $t/2\le u<t$ (use only $u=1$ at $t=3$). There are $\gg t$ choices of $u$. Within a layer of fixed $a$, the difference has a higher power of two than either endpoint. Across layers the exponents differ by at least two and $u'/u>1/2$ strictly, so the ratio exceeds two. At $t=3$ the odd parts are equal. Combining this construction with the low even vertices as an alternative for bounded $N/t$ proves the claimed order of $H$.
 
 \subhead{Uniform approximation}Return to arbitrary $\lambda$ and $T=\ceil{\lambda N}$. Put $U=\log N/\log K$. If $U\le64$, the bounds just proved on the finite excess and the limit give~\eqref{main}. This also works for $H$ and $\Delta$ by domination. For $U>64$ put $V=E_\lambda$, $B_\lambda$ or $J_\lambda$ and compare
 \[
@@ -222,7 +228,7 @@ The integral for $s\ge\sqrt N$ contributes $O(Ne^{-cU}/\log K)$ by Lemmas 4 and 
 For $\sqrt N<q\le N$ start dyadic intervals at $\sqrt N$, shortening the last one if needed. Apply Lemma 6 with $f(z)=V(N/z)$. Its supremum plus variation on the part of $[Y,2Y]$ used is $O(N/Y)$ since $V$ is a sum or difference of at most three nondecreasing functions of $s$ bounded by $\vtx(s)\le s$. The additive errors sum to $O(N^{3/4})$.
 
 \newpage
-The integrated terms give exactly the remaining integral under $s=N/z$. Their relative errors are $O(e^{-cU/2})$ and the integral with its prefactor is $O(N/\log K)$. As $Ue^{-c'U}$ is bounded for any $c'>0$, the total error is $O(N/\log(2N))$. For $V=E_\lambda$ the change from $\cehalf$ to $N/2$ costs at most one. This completes the proofs of Theorems 1 and 2.\proofend
+Substitution $s=N/z$ gives the remaining integral. Since $0\le V\le E_\lambda$ and $E_\lambda=0$ for $s\le1/\lambda$, Lemmas 4 and 5 give $\int_1^\infty V(s)\,ds/s^2\ll1$ uniformly. With the prefactor this is $O(N/\log K)$ and the relative error is $O(e^{-cU/2})$. As $Ue^{-c'U}$ is bounded for any $c'>0$, the total error is $O(N/\log(2N))$. For $V=E_\lambda$ the change from $\cehalf$ to $N/2$ costs at most one. This completes the proofs of Theorems 1 and 2.\proofend
 
 \section{8\quad Which failures propagate?}
 
@@ -306,5 +312,5 @@ The script \href{\repo/blob/v1.0.0/period.py}{\texttt{period.py}} implements the
 
 \section{Scope and contributions}
 
-This note is a written proof. The Lean project covers the finite results of Note I. Juan Soriano initiated and directed the project, specified the research and verification goals and authorized publication. OpenAI Codex (GPT-6) developed and wrote the arguments and code. Separate Codex sessions contributed the discrepancy criterion, the recurrence and internal checks. No external human peer review is claimed. See the \release{} for the two notes and reproducible checks.
+The \href{https://erdosproblemaday.com/submission/ge6wqj}{Erdős Problem a Day review} of v1.0 reported that the tested ratios in Lemma 4 never exceeded one. This led to the sharp bound above, replacing the earlier factor two. \href{\repo/blob/v1.1.0/lean/Excess.lean}{Lean verifies Lemma 4 and sharpness}. The asymptotic argument is a written proof. Juan Soriano initiated and directed the project, specified the research and verification goals and authorized publication. OpenAI Codex (GPT-6) developed and wrote the arguments and code. Separate Codex sessions contributed the discrepancy criterion, the recurrence and internal checks. No external human peer review is claimed. See the \href{\repo/releases/tag/v1.1.0}{public release} for both notes and checks.
 \end{document}

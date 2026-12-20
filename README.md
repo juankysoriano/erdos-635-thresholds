@@ -12,7 +12,7 @@ Write $M(t,N)$ for the maximum with threshold $t$ on the integers from 1 to $N$.
 
 Erdős Problem a Day marked [Note I **VERIFIED**](https://erdosproblemaday.com/submission/mpmst4). Its AI reviewer replayed the Lean proof, checked it against the Formal Conjectures definition and compared the formula with a separate solver on 25,305 pairs and the example above. The [daily article](https://erdosproblemaday.com/day/635-exact-maximum-below-six-t-lean-rebuilt) credits this project for the interval $5t<N<6t$ and records the earlier overlapping work. The [reviewer's code](https://github.com/pw/erdosproblemaday-verification/tree/43799f87307f485e582a0c7998d2cc2c1d90d89e/635/soriano-exact-below-6t-lean-rebuilt) is public.
 
-The [separate review of Note II](https://erdosproblemaday.com/submission/ge6wqj) is **PARTIAL**. Two AI readers examined Theorems 1 and 2 independently and reported no gap. They checked finite examples and requested three clarifications. The written asymptotic argument has no full Lean proof. Both reports concern partial results on the original problem.
+The [separate review of Note II in v1.0.0](https://erdosproblemaday.com/submission/ge6wqj) is **PARTIAL**. Two AI readers examined Theorems 1 and 2 independently and reported no gap. They checked finite examples and requested three clarifications. The written asymptotic argument has no full Lean proof. Both reports concern partial results on the original problem.
 
 ## What the two notes prove
 
@@ -61,7 +61,13 @@ $$
 M(T,N)=N m(\lambda)+O\!\left(\frac{N}{\log(2N)}\right)
 $$
 
-uniformly over $0<\lambda\le1$. In particular, $M(t_N,N)/N$ tends to one half **if and only if** $t_N/N$ tends to zero. At ratio $1/7$ the [rational computation](profile_bounds.py) in Note II gives $0.680051402\le m(1/7)\le0.682470991$. The limit and the error estimates in this note have written proofs. The Lean project covers Note I.
+uniformly over $0<\lambda\le1$. In particular, $M(t_N,N)/N$ tends to one half **if and only if** $t_N/N$ tends to zero. At ratio $1/7$ the [rational computation](profile_bounds.py) in Note II gives $0.680051402\le m(1/7)\le0.682470991$. The limit and the error estimates have written proofs.
+
+## A sharp bound from the second review
+
+In [v1.1.0](https://github.com/juankysoriano/erdos-635-thresholds/releases/tag/v1.1.0) we prove the bound suggested by the numerical evidence in [the review](https://erdosproblemaday.com/submission/ge6wqj). The excess $E_\lambda(s)$ in the smooth graph is at most $W_K(s)$, improving the factor two in the [original Lemma 4](https://github.com/juankysoriano/erdos-635-thresholds/blob/991006880866fde36660a009b8f895698c5cd8b5/paper/profile.pdf#page=4). The factor one is attained at $\lambda=1$ for every integer $s\ge2$.
+
+The proof assigns a distinct unlisted odd vertex to each even singleton by taking its odd part. The [Lean proof](lean/Excess.lean) checks the finite inequality, the zero range, the floor and ceiling conversions, and sharpness. The [revised paper](paper/profile.pdf#page=4) also clarifies three details in §§6–7. The published v1.0.0 reports predate this change.
 
 ## For reviewers
 
