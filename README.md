@@ -10,6 +10,8 @@ Write $M(t,N)$ for the maximum with threshold $t$ on the integers from 1 to $N$.
 
 ## Independent checks
 
+[AIRR lists Note I](https://airr.science/papers/ARR-2026-1ET0Q9JCAA9DHBTG/) with its [two AI screening reports](https://airr.science/papers/ARR-2026-1ET0Q9JCAA9DHBTG/#model-assessments) and the results of a Lean replay. The linked version is the exact formula below six times the threshold. Neither Note II nor the later supplement is covered by this entry. This was AI screening with editorial approval, without specialist peer review.
+
 Erdős Problem a Day marked [Note I **VERIFIED**](https://erdosproblemaday.com/submission/mpmst4). Its AI reviewer replayed the Lean proof, checked it against the Formal Conjectures definition and compared the formula with a separate solver on 25,305 pairs and the example above. The [daily article](https://erdosproblemaday.com/day/635-exact-maximum-below-six-t-lean-rebuilt) credits this project for the interval $5t<N<6t$ and records the earlier overlapping work. The [reviewer's code](https://github.com/pw/erdosproblemaday-verification/tree/43799f87307f485e582a0c7998d2cc2c1d90d89e/635/soriano-exact-below-6t-lean-rebuilt) is public.
 
 The [separate review of Note II in v1.0.0](https://erdosproblemaday.com/submission/ge6wqj) is **PARTIAL**. Two AI readers examined Theorems 1 and 2 independently and reported no gap. They checked finite examples and requested three clarifications. The written asymptotic argument has no full Lean proof. Both reports concern partial results on the original problem.
